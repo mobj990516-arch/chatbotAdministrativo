@@ -1,0 +1,218 @@
+/* RESET BÁSICO Y TIPOGRAFÍA */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+    min-height: 100vh;
+}
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* CONTENEDOR PRINCIPAL DEL CHATBOT */
+.chatbot {
+    width: 100%;
+    max-width: 850px;
+    height: 680px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ENCABEZADO ELEGANTE */
+.encabezado {
+    background: linear-gradient(135deg, #1f5aa6 0%, #153c70 100%);
+    color: #ffffff;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.encabezado h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    letter-spacing: 0.3px;
+}
+
+.encabezado p {
+    font-size: 13px;
+    opacity: 0.88;
+    font-weight: 300;
+}
+
+/* ÁREA DE CHAT */
+.chat {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: #f8fafc;
+    scroll-behavior: smooth;
+}
+
+/* ANIMACIÓN Y DISEÑO DE MENSAJES */
+.mensaje {
+    display: flex;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mensaje.bot {
+    justify-content: flex-start;
+}
+
+.mensaje.usuario {
+    justify-content: flex-end;
+}
+
+.icono {
+    font-size: 24px;
+    margin-right: 12px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.burbuja {
+    max-width: 75%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14.5px;
+    line-height: 1.6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    word-break: break-word;
+}
+
+/* BURBUJA DEL BOT */
+.bot .burbuja {
+    border-bottom-left-radius: 4px;
+}
+
+/* BURBUJA DEL USUARIO */
+.usuario .burbuja {
+    background: linear-gradient(135deg, #1f5aa6 0%, #17457e 100%);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(31, 90, 166, 0.25);
+}
+
+/* INDICADOR CARGANDO */
+.burbuja.cargando {
+    color: #64748b;
+    background: #f1f5f9;
+    font-style: italic;
+    border: none;
+}
+
+/* ZONA DE ENTRADA */
+.zona-entrada {
+    display: flex;
+    gap: 12px;
+    padding: 18px 25px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+#mensaje {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#mensaje:focus {
+    border-color: #1f5aa6;
+    box-shadow: 0 0 0 3px rgba(31, 90, 166, 0.15);
+}
+
+#mensaje::placeholder {
+    color: #94a3b8;
+}
+
+#btnEnviar {
+    background: linear-gradient(135deg, #1f5aa6 0%, #17457e 100%);
+    color: #ffffff;
+    border: none;
+    padding: 0 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(31, 90, 166, 0.2);
+}
+
+#btnEnviar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(31, 90, 166, 0.3);
+}
+
+#btnEnviar:active {
+    transform: translateY(0);
+}
+
+/* DISEÑO RESPONSIVO (MÓVILES) */
+@media (max-width: 650px) {
+    .contenedor {
+        padding: 0;
+    }
+
+    .chatbot {
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .burbuja {
+        max-width: 85%;
+    }
+
+    .zona-entrada {
+        padding: 12px 15px;
+    }
+}
