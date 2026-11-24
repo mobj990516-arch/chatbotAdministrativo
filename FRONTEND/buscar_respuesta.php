@@ -50,7 +50,7 @@ if (strpos($mensajeNormalizado, 'hola') !== false) {
         $listaTramites = "• No hay trámites registrados por el momento.";
     }
 
-    $respuestaHola = "¡Hola! 👋<br><br>Soy el asistente de trámites escolares. Actualmente puedo darte información sobre los siguientes trámites:<br><br>" . $listaTramites . "<br>¿De cuál de ellos necesitas información?";
+    $respuestaHola = "¡Hola!<br><br>Soy el asistente de trámites escolares. Actualmente puedo darte información sobre los siguientes trámites:<br><br>" . $listaTramites . "<br>¿De cuál de ellos necesitas información?";
 
     // Registrar saludo en historial
     $stmtHist = $conn->prepare("INSERT INTO historial_consultas (pregunta, respuesta_encontrada) VALUES (?, 1)");
@@ -106,19 +106,19 @@ if (!empty($condiciones)) {
                 $respuestaFinal .= htmlspecialchars($fila['descripcion']) . "<br><br>";
             }
             if (!empty($fila['requisitos'])) {
-                $respuestaFinal .= "<strong>📋 Requisitos:</strong><br>" . htmlspecialchars($fila['requisitos']) . "<br><br>";
+                $respuestaFinal .= "<strong>Requisitos:</strong><br>" . htmlspecialchars($fila['requisitos']) . "<br><br>";
             }
             if (!empty($fila['procedimiento'])) {
-                $respuestaFinal .= "<strong>📝 Procedimiento:</strong><br>" . htmlspecialchars($fila['procedimiento']) . "<br><br>";
+                $respuestaFinal .= "<strong>Procedimiento:</strong><br>" . htmlspecialchars($fila['procedimiento']) . "<br><br>";
             }
             if (!empty($fila['horario'])) {
-                $respuestaFinal .= "<strong>⏰ Horario de atención:</strong> " . htmlspecialchars($fila['horario']) . "<br>";
+                $respuestaFinal .= "<strong>Horario de atención:</strong> " . htmlspecialchars($fila['horario']) . "<br>";
             }
             if (!empty($fila['departamento'])) {
-                $respuestaFinal .= "<strong>📍 Departamento:</strong> " . htmlspecialchars($fila['departamento']) . "<br>";
+                $respuestaFinal .= "<strong>Departamento:</strong> " . htmlspecialchars($fila['departamento']) . "<br>";
             }
             
-            $respuestaFinal .= "<strong>💰 Costo:</strong> " . $costoTexto;
+            $respuestaFinal .= "<strong>Costo:</strong> " . $costoTexto;
         }
         $stmt->close();
     }
@@ -135,7 +135,7 @@ if (!$respuestaFinal) {
         }
     }
 
-    $respuestaFinal = "No encontré información para esa consulta. 🤔<br><br>Por favor intenta preguntar sobre alguno de estos trámites disponibles:<br><br>" . $listaTramites;
+    $respuestaFinal = "No encontré información para esa consulta.<br><br>Por favor intenta preguntar sobre alguno de estos trámites disponibles:<br><br>" . $listaTramites;
 }
 
 // 4. Registrar la consulta en la BD

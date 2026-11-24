@@ -1,3 +1,10 @@
+// Función para enviar la consulta al hacer clic en una tarjeta
+function seleccionarTramite(tramite) {
+    const entrada = document.getElementById("mensaje");
+    entrada.value = tramite;
+    enviarMensaje();
+}
+
 async function enviarMensaje() {
     const entrada = document.getElementById("mensaje");
     const chat = document.getElementById("chat");
@@ -20,7 +27,7 @@ async function enviarMensaje() {
     const idCargando = "cargando-" + Date.now();
     chat.innerHTML += `
         <div class="mensaje bot" id="${idCargando}">
-            <div class="icono">🤖</div>
+            <img src="img/logo.png" class="icono-bot" alt="Bot">
             <div class="burbuja cargando"><i>Escribiendo...</i></div>
         </div>
     `;
@@ -44,7 +51,7 @@ async function enviarMensaje() {
         // Mostrar respuesta del servidor
         chat.innerHTML += `
             <div class="mensaje bot">
-                <div class="icono">🤖</div>
+                <img src="img/logo.png" class="icono-bot" alt="Bot">
                 <div class="burbuja">${data.respuesta}</div>
             </div>
         `;
@@ -55,7 +62,7 @@ async function enviarMensaje() {
 
         chat.innerHTML += `
             <div class="mensaje bot">
-                <div class="icono">🤖</div>
+                <img src="img/logo.png" class="icono-bot" alt="Bot">
                 <div class="burbuja">Ocurrió un error al procesar tu solicitud.</div>
             </div>
         `;
